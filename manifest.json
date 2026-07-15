@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "抖店评价采集器",
+  "version": "1.1.0",
+  "description": "在抖店「评价管理」后台一键采集你店铺的商品评价，本地导出 Excel/CSV。纯本地运行、零配置、数据不外传。",
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "https://*.jinritemai.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.jinritemai.com/*"
+      ],
+      "js": [
+        "inject.js"
+      ],
+      "world": "MAIN",
+      "all_frames": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.jinritemai.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "抖店评价采集器"
+  }
+}

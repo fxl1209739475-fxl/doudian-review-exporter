@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<style>
+  body { font: 13px -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; width: 290px; padding: 16px; background: #1a1d27; color: #e2e8f0; margin: 0; }
+  h3 { margin: 0 0 4px; font-size: 15px; }
+  .sub { font-size: 11px; color: #34d399; margin-bottom: 14px; }
+  #toggle { width: 100%; padding: 13px; border: none; border-radius: 10px; cursor: pointer; font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .state { font-size: 12px; text-align: center; margin-bottom: 12px; color: #94a3b8; }
+  .count { font-size: 13px; color: #94a3b8; margin-bottom: 12px; text-align: center; }
+  .count b { font-size: 24px; color: #34d399; }
+  .row { display: flex; gap: 8px; }
+  .row button { flex: 1; padding: 9px; border: none; border-radius: 8px; cursor: pointer; font-size: 12px; }
+  #export { background: #3730a3; color: #fff; font-weight: 600; }
+  #clear { background: #2a1518; color: #f87171; flex: 0 0 64px; }
+  .hint { font-size: 11px; color: #64748b; margin-top: 14px; line-height: 1.7; padding-top: 10px; border-top: 1px solid #2d3148; }
+  b.k { color: #cbd5e1; }
+</style>
+</head>
+<body>
+  <h3>🍪 抖店评价采集器</h3>
+  <div class="sub">纯本地运行 · 无需注册 · 无需填 token</div>
+
+  <button id="toggle">▶ 开始采集</button>
+  <div class="state" id="state">○ 未开始</div>
+
+  <div class="count">已采评价 <b id="cnt">0</b> 条（去重后）</div>
+
+  <div class="row">
+    <button id="export">📥 导出表格（CSV）</button>
+    <button id="clear">清空</button>
+  </div>
+
+  <div class="hint">
+    ① 登录抖店 <b class="k">评价管理</b> 页<br>
+    ② 上面点 <b class="k">开始采集</b>（变红＝正在采）<br>
+    ③ <b class="k">翻页 / 点查询 / 切好评差评</b> 浏览评价，自动抓<br>
+    ④ 点 <b class="k">导出表格</b><br>
+    <span style="color:#475569">（评价页右下角也有个小球，功能一样）</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
